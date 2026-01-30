@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quản lý sản phẩm - PTNNUDMB3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      margin: 0;
+      background-color: #f5f5f5;
+    }
+    h1 {
+      margin-top: 0;
+      color: #333;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .toolbar label {
+      font-weight: bold;
+      color: #555;
+    }
+    #searchInput {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-width: 200px;
+      font-size: 14px;
+    }
+    #searchInput:focus {
+      outline: none;
+      border-color: #4a90d9;
+    }
+    #perPage {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .sort-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sort-buttons button {
+      padding: 8px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .sort-buttons button:hover {
+      background: #f0f0f0;
+      border-color: #4a90d9;
+    }
+    .sort-buttons button.active {
+      background: #4a90d9;
+      color: #fff;
+      border-color: #4a90d9;
+    }
+    .table-wrapper {
+      overflow-x: auto;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      min-width: 800px;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #333;
+      color: #fff;
+      font-weight: bold;
+    }
+    tbody tr:nth-child(odd) {
+      background-color: #000;
+      color: #fff;
+    }
+    tbody tr:nth-child(even) {
+      background-color: #fff;
+      color: #333;
+    }
+    tbody tr:nth-child(odd) a {
+      color: #7ec8ff;
+    }
+    tbody tr:nth-child(even) a {
+      color: #1a73e8;
+    }
+    .product-images {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .product-images img {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid rgba(255,255,255,0.3);
+    }
+    tbody tr:nth-child(even) .product-images img {
+      border-color: rgba(0,0,0,0.1);
+    }
+    .description-cell {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      line-height: 1.4;
+    }
+    .category-name {
+      font-weight: 500;
+    }
+    .pagination {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .pagination button {
+      padding: 8px 14px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .pagination button:hover:not(:disabled) {
+      background: #4a90d9;
+      color: #fff;
+      border-color: #4a90d9;
+    }
+    .pagination button:disabled {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+    .pagination .page-info {
+      margin: 0 12px;
+      font-size: 14px;
+      color: #555;
+    }
+    .loading {
+      text-align: center;
+      padding: 40px;
+      font-size: 18px;
+      color: #666;
+    }
+    .error {
+      padding: 16px;
+      background: #ffebee;
+      color: #c62828;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+    .form-section {
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .form-section h2 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      color: #333;
+      font-size: 18px;
+    }
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 12px;
+    }
+    .form-row label {
+      min-width: 90px;
+      font-weight: bold;
+      color: #555;
+    }
+    .form-row input,
+    .form-row select,
+    .form-row textarea {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .form-row input { min-width: 200px; }
+    .form-row textarea { min-width: 300px; min-height: 60px; resize: vertical; }
+    .form-actions {
+      margin-top: 16px;
+      display: flex;
+      gap: 8px;
+    }
+    .form-actions button {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-save { background: #4CAF50; color: #fff; border-color: #4CAF50; }
+    .btn-update { background: #2196F3; color: #fff; border-color: #2196F3; }
+    .btn-cancel { background: #fff; color: #555; }
+    .btn-edit { padding: 4px 10px; margin-right: 4px; background: #2196F3; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-delete { padding: 4px 10px; background: #f44336; color: #fff; border: none; border-radius: 4px; cursor: pointer; font-size: 12px; }
+    .btn-delete-selected { padding: 8px 14px; background: #f44336; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .btn-delete-selected:hover { background: #d32f2f; }
+    .col-checkbox { width: 40px; text-align: center; }
+    .product-checkbox { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Bảng quản lý sản phẩm</h1>
+
+  <div class="form-section">
+    <h2 id="formTitle">Thêm sản phẩm mới</h2>
+    <input type="hidden" id="productId" value="">
+    <div class="form-row">
+      <label for="productTitle">Title:</label>
+      <input type="text" id="productTitle" placeholder="Tên sản phẩm">
+    </div>
+    <div class="form-row">
+      <label for="productPrice">Giá:</label>
+      <input type="number" id="productPrice" placeholder="0" min="0" step="0.01">
+    </div>
+    <div class="form-row">
+      <label for="productDescription">Mô tả:</label>
+      <textarea id="productDescription" placeholder="Mô tả sản phẩm"></textarea>
+    </div>
+    <div class="form-row">
+      <label for="productCategoryId">Danh mục:</label>
+      <select id="productCategoryId">
+        <option value="">-- Chọn danh mục --</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <label for="productImages">Hình ảnh (URL, cách nhau bởi dấu phẩy):</label>
+      <input type="text" id="productImages" placeholder="https://example.com/1.jpg, https://example.com/2.jpg" style="min-width: 400px;">
+    </div>
+    <div class="form-actions">
+      <button type="button" id="btnSave" class="btn-save">Lưu</button>
+      <button type="button" id="btnUpdate" class="btn-update" style="display: none;">Cập nhật</button>
+      <button type="button" id="btnCancel" class="btn-cancel" style="display: none;">Hủy</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div>
+      <label for="searchInput">Tìm theo title: </label>
+      <input type="text" id="searchInput" placeholder="Nhập title để tìm...">
+    </div>
+    <div>
+      <label for="perPage">Số sản phẩm / trang: </label>
+      <select id="perPage">
+        <option value="5" selected>5</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+      </select>
+      <span style="color:#666; font-size: 13px;">(tối đa 3 trang)</span>
+    </div>
+    <div class="sort-buttons">
+      <button type="button" id="sortPriceAsc">Giá tăng dần</button>
+      <button type="button" id="sortPriceDesc">Giá giảm dần</button>
+      <button type="button" id="sortTitleAsc">Tên A-Z</button>
+      <button type="button" id="sortTitleDesc">Tên Z-A</button>
+    </div>
+    <button type="button" id="btnDeleteSelected" class="btn-delete-selected">Xóa đã chọn</button>
+  </div>
+
+  <div id="message" class="error" style="display: none;"></div>
+  <div id="loading" class="loading" style="display: none;">Đang tải dữ liệu...</div>
+
+  <div class="table-wrapper">
+    <table id="productTable">
+      <thead>
+        <tr>
+          <th class="col-checkbox"><input type="checkbox" id="checkAll" title="Chọn tất cả"></th>
+          <th>ID</th>
+          <th>Title</th>
+          <th>Giá</th>
+          <th>Danh mục</th>
+          <th>Hình ảnh</th>
+          <th>Mô tả</th>
+          <th>Thao tác</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody">
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pagination" id="pagination">
+    <button type="button" id="prevPage">Trước</button>
+    <span class="page-info" id="pageInfo"></span>
+    <button type="button" id="nextPage">Sau</button>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
